@@ -1,0 +1,186 @@
+<html>
+<head>
+<title>Calculator</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #1e1e2f;
+  font-family: Arial, sans-serif;
+}
+
+.calculator {
+  width: 310px;
+  background: #404040;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  text-align: right;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: grey;
+  color: black;
+}
+
+.buttons, .more-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 70px);
+  gap: 10px;
+}
+
+button {
+  height: 60px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: black;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #666;
+}
+
+.operator {
+  background: #ff9500;
+}
+
+.operator:hover {
+  background: #e08900;
+}
+
+.equal {
+  background: #28a745;
+  grid-column: span 2;
+}
+
+.equal:hover {
+  background: #218838;
+}
+
+.clear, .del {
+  background: #dc3545;
+}
+
+.clear:hover, .del:hover {
+  background: #c82333;
+}
+
+.more-btn {
+  width: 100%;
+  height: 40px;
+  margin-top: 10px;
+  background: #007bff;
+  color: white;
+  border-radius: 10px;
+}
+
+.more-buttons {
+  display: none;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" disabled>
+
+<div class="buttons">
+  <button class="clear" onclick="clearDisplay()">AC</button>
+  <button class="del" onclick="deleteLast()">C</button>
+  <button class="operator" onclick="append('%')">%</button>
+  <button class="operator" onclick="append('/')">/</button>
+
+  <button onclick="append('7')">7</button>
+  <button onclick="append('8')">8</button>
+  <button onclick="append('9')">9</button>
+  <button class="operator" onclick="append('*')">×</button>
+
+  <button onclick="append('4')">4</button>
+  <button onclick="append('5')">5</button>
+  <button onclick="append('6')">6</button>
+  <button class="operator" onclick="append('-')">−</button>
+
+  <button onclick="append('1')">1</button>
+  <button onclick="append('2')">2</button>
+  <button onclick="append('3')">3</button>
+  <button class="operator" onclick="append('+')">+</button>
+
+  <button onclick="append('0')">0</button>
+<button onclick="append('00')">00</button>
+<button onclick="append('000')">000</button>
+<button onclick="append('0000')">0000</button>
+
+  <button onclick="append('.')">.</button>
+  <button class="equal" onclick="calculate()">=</button>
+<a href="preview.html"><button>Cnvrt↠</button></a>
+</div>
+
+<button class="more-btn" onclick="toggleMore()">More</button>
+
+<div id="moreButtons" class="more-buttons">
+  <button onclick="append('Math.sqrt(')">√</button>
+  <button onclick="append('**2')">x²</button>
+  <button onclick="append('Math.PI')">π</button>
+  <button onclick="append('Math.log10(')">log</button>
+
+  <button onclick="append('Math.sin(')">sin</button>
+  <button onclick="append('Math.cos(')">cos</button>
+  <button onclick="append('Math.tan(')">tan</button>
+  <button onclick="append('Math.pow(')">xʸ</button>
+</div>
+
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+  display.value += value;
+}
+
+function clearDisplay() {
+  display.value = "";
+}
+
+function deleteLast() {
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
+}
+
+function toggleMore() {
+  let more = document.getElementById("moreButtons");
+
+  if (more.style.display === "none" || more.style.display === "") {
+    more.style.display = "grid";
+  } else {
+    more.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

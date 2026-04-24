@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Converter</title>
+
+<style>
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#1e1e2f;
+  font-family:Arial;
+}
+
+.box {
+  background:#2c2c3c;
+  padding:20px;
+  border-radius:15px;
+  width:370px;
+}
+
+h2 {
+  color:white;
+  text-align:center;
+}
+
+input, select {
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  font-size:15px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.result {
+  background:black;
+  color:#0f0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Smart Converter</h2>
+
+<input type="number" id="inputValue" placeholder="Enter value" oninput="convert()">
+
+<select id="type" onchange="convert()">
+
+  <!-- LENGTH -->
+  <option value="km-m">KM → Meter</option>
+  <option value="m-km">Meter → KM</option>
+  <option value="m-cm">Meter → CM</option>
+  <option value="cm-m">CM → Meter</option>
+  <option value="mm-cm">MM → CM</option>
+  <option value="cm-mm">CM → MM</option>
+
+  <!-- WEIGHT -->
+  <option value="kg-g">KG → Gram</option>
+  <option value="g-kg">Gram → KG</option>
+  <option value="g-mg">Gram → MG</option>
+  <option value="mg-g">MG → Gram</option>
+
+  <!-- TEMP -->
+  <option value="c-f">°C → °F</option>
+  <option value="f-c">°F → °C</option>
+  <option value="c-k">°C → Kelvin</option>
+  <option value="k-c">Kelvin → °C</option>
+
+  <!-- SPEED -->
+  <option value="kmh-ms">KM/H → m/s</option>
+  <option value="ms-kmh">m/s → KM/H</option>
+
+</select>
+
+<input type="text" id="output" class="result" disabled>
+
+</div>
+<a href="index.html"><button>Back</button></a>
+</div>
+
+<script>
+function convert() {
+  let v = document.getElementById("inputValue").value;
+  let type = document.getElementById("type").value;
+  let out = document.getElementById("output");
+
+  // ❗ FIX: proper empty check
+  if (v === "") {
+    out.value = "";
+    return;
+  }
+
+  v = parseFloat(v);
+  if (isNaN(v)) {
+    out.value = "";
+    return;
+  }
+
+  let r;
+
+  switch(type) {
+
+    // LENGTH
+    case "km-m": r = v * 1000; break;
+    case "m-km": r = v / 1000; break;
+    case "m-cm": r = v * 100; break;
+    case "cm-m": r = v / 100; break;
+    case "mm-cm": r = v / 10; break;
+    case "cm-mm": r = v * 10; break;
+
+    // WEIGHT
+    case "kg-g": r = v * 1000; break;
+    case "g-kg": r = v / 1000; break;
+    case "g-mg": r = v * 1000; break;
+    case "mg-g": r = v / 1000; break;
+
+    // TEMP
+    case "c-f": r = (v * 9/5) + 32; break;
+    case "f-c": r = (v - 32) * 5/9; break;
+    case "c-k": r = v + 273.15; break;
+    case "k-c": r = v - 273.15; break;
+
+    // SPEED
+    case "kmh-ms": r = v / 3.6; break;
+    case "ms-kmh": r = v * 3.6; break;
+
+    default:
+      r = "";
+  }
+
+  out.value = (r === "" || isNaN(r)) ? "" : r;
+}
+</script>
+
+</body>
+</html>
